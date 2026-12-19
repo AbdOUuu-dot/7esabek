@@ -1,5 +1,11 @@
-const CACHE_NAME = 'hesabek-v2_14';
-const ASSETS = ['./', './index.html', './manifest.json'];
+const CACHE_NAME = 'hesabek-v2_15';
+const ASSETS = [
+  './',
+  './index.html',
+  './manifest.json',
+  './icon-192.png',
+  './icon-512.png'
+];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -22,3 +28,4 @@ self.addEventListener('fetch', (event) => {
     caches.match(event.request).then((cached) => cached || fetch(event.request))
   );
 });
+
