@@ -1,0 +1,11 @@
+{
+  "name": "حسابك",
+  "short_name": "حسابك",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#080808",
+  "theme_color": "#0a0a0a",
+  "dir": "rtl",
+  "lang": "ar"
+}
