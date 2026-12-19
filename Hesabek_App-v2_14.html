@@ -1,0 +1,2223 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0a0a0a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="حسابك" />
+  <title>حسابك | حاسبة أرباح التجارة الإلكترونية</title>
+  <style>
+    :root {
+      --bg: #080808;
+      --surface: #121212;
+      --surface-2: #1a1a1a;
+      --border: #2a2a2a;
+      --text: #f5f5f5;
+      --muted: #9a9a9a;
+      --accent: #ffffff;
+      --accent-text: #000000;
+      --green: #22c55e;
+      --green-bg: rgba(34, 197, 94, 0.12);
+      --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.12);
+      --red: #ef4444;
+      --red-bg: rgba(239, 68, 68, 0.12);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Cairo", "Tajawal", sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .app-container {
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: var(--bg);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .screen {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+      padding: 20px 16px 32px;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Splash Screen */
+    #screen-splash {
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      gap: 18px;
+    }
+
+    .logo-box {
+      width: 112px;
+      height: 112px;
+      border-radius: 28px;
+      background: #000;
+      border: 1.5px solid #2e2e2e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 40px rgba(255, 255, 255, 0.06);
+    }
+
+    .logo-svg {
+      width: 72px;
+      height: 72px;
+    }
+
+    .brand-title {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: #fff;
+    }
+
+    .brand-subtitle {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Onboarding & Welcome */
+    #screen-onboarding, #screen-welcome {
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      gap: 20px;
+      padding: 24px;
+    }
+
+    .welcome-text {
+      font-size: 26px;
+      font-weight: 800;
+      line-height: 1.4;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      width: 100%;
+    }
+
+    .header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .mini-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: #000;
+      border: 1px solid #333;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .header-title {
+      font-size: 19px;
+      font-weight: 800;
+    }
+
+    .header-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .btn-icon {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: var(--accent);
+      color: var(--accent-text);
+      border: none;
+      border-radius: 12px;
+      padding: 14px 18px;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: opacity 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+      opacity: 0.9;
+    }
+
+    .btn-secondary {
+      width: 100%;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-danger-outline {
+      background: transparent;
+      color: var(--red);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Form Elements */
+    .form-group {
+      margin-bottom: 16px;
+      text-align: right;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #efefef;
+    }
+
+    .form-hint {
+      display: block;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+
+    .input-field {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 14px;
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 600;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .input-field:focus {
+      border-color: #ffffff;
+    }
+
+    .input-auto {
+      width: 100%;
+      background: #0d0d0d;
+      border: 1px dashed #3d3d3d;
+      border-radius: 12px;
+      padding: 13px 14px;
+      color: #d4d4d4;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      align-items: end;
+    }
+
+    .row-purchase {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 12px;
+      align-items: start;
+    }
+
+    /* Home Products Grid */
+    .products-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .add-product-card {
+      background: var(--surface);
+      border: 1.5px dashed #4a4a4a;
+      border-radius: 16px;
+      min-height: 150px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .add-product-card:hover {
+      border-color: #ffffff;
+      background: var(--surface-2);
+    }
+
+    .plus-circle {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      border: 2px solid #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      font-weight: 400;
+      line-height: 1;
+    }
+
+    .product-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      min-height: 150px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+
+    .product-card:hover {
+      border-color: #666;
+    }
+
+    .product-card-thumb {
+      width: 100%;
+      height: 82px;
+      border-radius: 11px;
+      object-fit: cover;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .product-card-thumb-placeholder {
+      width: 100%;
+      height: 82px;
+      border-radius: 11px;
+      background: var(--surface-2);
+      border: 1px dashed #383838;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .product-card-name {
+      font-size: 15px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 4px;
+      word-break: break-word;
+    }
+
+    .photo-actions-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .detail-photo-preview {
+      width: 100%;
+      max-height: 180px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-top: 10px;
+      display: none;
+    }
+
+    .product-card-meta {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .status-pill {
+      display: inline-block;
+      padding: 4px 8px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 800;
+      margin-top: 8px;
+    }
+
+    .pill-green { background: var(--green-bg); color: var(--green); border: 1px solid rgba(34,197,94,0.3); }
+    .pill-amber { background: var(--amber-bg); color: var(--amber); border: 1px solid rgba(245,158,11,0.3); }
+    .pill-red { background: var(--red-bg); color: var(--red); border: 1px solid rgba(239,68,68,0.3); }
+
+    /* Empty center box */
+    .empty-home-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 20px 0;
+    }
+
+    .empty-home-box {
+      width: 190px;
+      height: 190px;
+      background: var(--surface);
+      border: 2px dashed #555;
+      border-radius: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 72px;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    /* Toggle switch */
+    .toggle-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 50px;
+      height: 28px;
+      flex-shrink: 0;
+    }
+
+    .switch input { opacity: 0; width: 0; height: 0; }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: #2f2f2f;
+      transition: 0.25s;
+      border-radius: 28px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 20px;
+      width: 20px;
+      left: 4px;
+      bottom: 4px;
+      background-color: #fff;
+      transition: 0.25s;
+      border-radius: 50%;
+    }
+
+    input:checked + .slider {
+      background-color: var(--green);
+    }
+
+    input:checked + .slider:before {
+      transform: translateX(22px);
+    }
+
+    /* Decision Card */
+    .decision-card {
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 16px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+    }
+
+    .decision-card.good { border-color: var(--green); background: var(--green-bg); }
+    .decision-card.warn { border-color: var(--amber); background: var(--amber-bg); }
+    .decision-card.bad { border-color: var(--red); background: var(--red-bg); }
+
+    .decision-badge {
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .metric-box {
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .metric-label {
+      font-size: 11px;
+      color: #cfcfcf;
+      margin-bottom: 4px;
+    }
+
+    .metric-val {
+      font-size: 15px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    /* Sticky bottom bar */
+    .bottom-action {
+      margin-top: auto;
+      padding-top: 14px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    /* Calendar */
+    .calendar-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .calendar-month-title {
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .calendar-weekdays, .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      text-align: center;
+    }
+
+    .calendar-weekdays div {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 700;
+      padding-bottom: 6px;
+    }
+
+    .day-cell {
+      aspect-ratio: 1;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .day-cell.empty {
+      background: transparent;
+      border-color: transparent;
+      cursor: default;
+    }
+
+    .day-cell.selected {
+      border-color: #ffffff;
+      background: #2b2b2b;
+    }
+
+    .day-cell.has-data {
+      border-color: var(--green);
+      background: var(--green-bg);
+    }
+
+    .day-cell.has-retour-only {
+      border-color: var(--red);
+      background: var(--red-bg);
+    }
+
+    .day-dot {
+      font-size: 9px;
+      margin-top: 2px;
+      color: var(--green);
+      font-weight: 800;
+    }
+    .period-selector-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+
+    .period-selector-btn {
+      width: 100%;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid #3a3a3a;
+      border-radius: 12px;
+      padding: 13px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .period-options-menu {
+      display: none;
+      margin-top: 10px;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .period-options-menu.open {
+      display: flex;
+    }
+
+    .period-option-btn {
+      width: 100%;
+      background: #0d0d0d;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 12px;
+      text-align: right;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .period-option-btn.active {
+      background: #ffffff;
+      color: #000000;
+      border-color: #ffffff;
+    }
+
+    .week-subtabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .week-subtab {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 9px;
+      padding: 8px 4px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .week-subtab.active {
+      background: #fff;
+      color: #000;
+      border-color: #fff;
+    }
+
+    .badges-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+/* Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--surface);
+      border: 1px solid #383838;
+      border-radius: 18px;
+      padding: 20px;
+      width: 100%;
+      max-width: 400px;
+    }
+
+    .modal-title {
+      font-size: 17px;
+      font-weight: 800;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #fff;
+      color: #000;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+      z-index: 200;
+    }
+
+    .toast.show { opacity: 1; }
+
+    .logo-menu-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      z-index: 140;
+      align-items: flex-start;
+      justify-content: flex-end;
+      padding: 68px 16px 16px;
+    }
+
+    .logo-menu-backdrop.active {
+      display: flex;
+    }
+
+    .logo-menu-card {
+      width: 250px;
+      background: var(--surface);
+      border: 1px solid #383838;
+      border-radius: 16px;
+      padding: 10px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+    }
+
+    .logo-menu-item {
+      width: 100%;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 12px 13px;
+      font-size: 14px;
+      font-weight: 800;
+      text-align: right;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .ship-mode-pills {
+      display: inline-flex;
+      gap: 6px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+
+    .ship-mode-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .ship-mode-pill.active {
+      background: #ffffff;
+      color: #000000;
+      border-color: #ffffff;
+    }
+
+    .ship-mode-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      border: 1.5px solid currentColor;
+      display: inline-block;
+    }
+
+    .ship-mode-pill.active .ship-mode-dot {
+      background: #000000;
+    }
+
+    .wilaya-list {
+      max-height: 56vh;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+      padding-left: 2px;
+    }
+
+    .wilaya-row {
+      display: grid;
+      grid-template-columns: 1.2fr 0.9fr 0.9fr;
+      gap: 8px;
+      align-items: center;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 8px 10px;
+    }
+
+    .wilaya-name {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .wilaya-input {
+      width: 100%;
+      background: #0d0d0d;
+      border: 1px solid #333;
+      border-radius: 8px;
+      padding: 7px 8px;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="app-container">
+
+    <!-- 1. Splash Screen -->
+    <section id="screen-splash" class="screen active">
+      <div class="logo-box">
+        <svg class="logo-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M50 14L82 32V68L50 86L18 68V32L50 14Z" stroke="white" stroke-width="6" stroke-linejoin="round"/>
+          <path d="M18 32L50 50L82 32" stroke="white" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M50 50V86" stroke="white" stroke-width="5"/>
+          <path d="M36 44L50 32L66 20" stroke="white" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M55 20H67V32" stroke="white" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="brand-title">حسابك</div>
+      <div class="brand-subtitle">احسب ربحك قبل ما تشري</div>
+    </section>
+
+    <!-- 2. Onboarding (First Time Only) -->
+    <section id="screen-onboarding" class="screen">
+      <div class="logo-box" style="width:84px;height:84px;border-radius:22px;">
+        <svg class="logo-svg" style="width:52px;height:52px;" viewBox="0 0 100 100" fill="none">
+          <path d="M50 14L82 32V68L50 86L18 68V32L50 14Z" stroke="white" stroke-width="6" stroke-linejoin="round"/>
+          <path d="M36 44L50 32L66 20" stroke="white" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M55 20H67V32" stroke="white" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div style="font-size:22px;font-weight:800;">مرحباً بك في حسابك</div>
+      <div class="card">
+        <div class="form-group" style="margin-bottom:14px;">
+          <label class="form-label" for="merchant-name-input">ما هو اسمك؟</label>
+          <input id="merchant-name-input" class="input-field" type="text" placeholder="مثال: أمين" />
+        </div>
+        <button class="btn-primary" onclick="saveMerchantName()">دخول</button>
+      </div>
+    </section>
+
+    <!-- 3. Welcome Message -->
+    <section id="screen-welcome" class="screen">
+      <div class="welcome-text" id="welcome-message">مرحباً بك!</div>
+      <div class="brand-subtitle">خلّينا نحسبو أرباحك قبل ما تصرف دراهمك</div>
+    </section>
+
+    <!-- 4. Home Screen (Products List + Add Box) -->
+    <section id="screen-home" class="screen">
+      <div class="header-bar">
+        <div class="header-title-group">
+          <button class="mini-logo" onclick="toggleLogoMenu()" title="القائمة" style="cursor:pointer;">
+            <svg width="20" height="20" viewBox="0 0 100 100" fill="none">
+              <path d="M50 14L82 32V68L50 86L18 68V32L50 14Z" stroke="white" stroke-width="8" stroke-linejoin="round"/>
+              <path d="M36 44L50 32L66 20" stroke="white" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <div>
+            <div class="header-title">حسابك</div>
+            <div class="header-sub" id="home-greeting">أهلاً بك</div>
+          </div>
+        </div>
+        <button class="btn-icon" onclick="openStep1New()">+ منتج</button>
+      </div>
+
+      <div id="home-empty" class="empty-home-wrap">
+        <div class="empty-home-box" onclick="openStep1New()">+</div>
+        <div style="font-size:18px;font-weight:800;">أضف منتجك</div>
+        <div class="brand-subtitle">اضغط على علامة الزائد لبدء الحساب</div>
+      </div>
+
+      <div id="home-grid" class="products-grid" style="display:none;"></div>
+    </section>
+
+    <!-- 5. Step 1: Product & Cost Details -->
+    <section id="screen-step1" class="screen">
+      <div class="header-bar">
+        <button class="btn-icon" onclick="goHome()">← رجوع</button>
+        <div class="header-title" id="step1-title">إضافة منتج (1/2)</div>
+        <div style="width:60px;"></div>
+      </div>
+
+      <div class="card">
+        <div class="form-group">
+          <label class="form-label" for="p-name">1. اسم المنتج</label>
+          <input id="p-name" class="input-field" type="text" placeholder="مثال: ساعة يد، عطر، خلاط..." />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="p-qty">2. كم عدد القطع؟</label>
+          <input id="p-qty" class="input-field" type="number" min="1" step="1" placeholder="مثال: 20" oninput="calcStep1()" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">3. كم قيمة المشتريات الإجمالية (د.ج)؟</label>
+          <div class="row-purchase">
+            <div>
+              <input id="p-total-buy" class="input-field" type="number" min="0" step="any" placeholder="مثال: 100000" oninput="calcStep1()" />
+              <span class="form-hint">إجمالي واش شريت كامل</span>
+            </div>
+            <div>
+              <div class="input-auto" id="p-unit-buy-display">0 د.ج</div>
+              <span class="form-hint">سعر الحبة الواحدة</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="p-pack-unit">4. شحال تصرف على قطعة واحدة (تغليف وباقي الأشياء)؟</label>
+          <input id="p-pack-unit" class="input-field" type="number" min="0" step="any" placeholder="مثال: 100 د.ج" oninput="calcStep1()" />
+          <div class="input-auto" id="p-pack-total-display" style="margin-top:8px;">مجموع التغليف لكل القطع: 0 د.ج</div>
+          <div class="input-auto" id="p-unit-landed-display" style="margin-top:8px;border-style:solid;border-color:#444;color:#fff;">إجمالي تكلفة الحبة الواحدة (شراء + تغليف): 0 د.ج</div>
+        </div>
+
+        <div class="form-group" style="margin-bottom:0;">
+          <label class="form-label" for="p-weight">5. تكلفة التوصيل (أدخل وزن المنتج بالكيلوغرام)</label>
+          <input id="p-weight" class="input-field" type="number" min="0" step="0.1" placeholder="مثال: 0.5 أو 5 أو 45" oninput="calcStep1()" />
+          <div class="row-2" style="margin-top:10px;">
+            <div>
+              <div class="metric-label" style="color:var(--muted);">متوسط التوصيل - منزل</div>
+              <div class="input-auto" id="p-ship-home-display">0 د.ج</div>
+            </div>
+            <div>
+              <div class="metric-label" style="color:var(--muted);">متوسط التوصيل - مكتب</div>
+              <div class="input-auto" id="p-ship-desk-display">0 د.ج</div>
+            </div>
+          </div>
+          <div class="ship-mode-pills" id="ship-mode-pills">
+            <button type="button" class="ship-mode-pill active" id="mode-auto-pill" onclick="setShippingMode('auto')">
+              <span class="ship-mode-dot"></span>
+              <span>تسعير تلقائي</span>
+            </button>
+            <button type="button" class="ship-mode-pill" id="mode-manual-pill" onclick="setShippingMode('manual')">
+              <span class="ship-mode-dot"></span>
+              <span>تسعير يدوي</span>
+            </button>
+          </div>
+          <div id="manual-ship-box" style="display:none;margin-top:10px;padding:10px;background:#0d0d0d;border:1px solid #333;border-radius:12px;">
+            <div class="row-2">
+              <div>
+                <label class="form-label" for="p-manual-home" style="font-size:12px;">متوسط يدوي - منزل</label>
+                <input id="p-manual-home" class="input-field" type="number" min="0" step="any" placeholder="مثال: 700" oninput="calcStep1()" />
+              </div>
+              <div>
+                <label class="form-label" for="p-manual-desk" style="font-size:12px;">متوسط يدوي - مكتب</label>
+                <input id="p-manual-desk" class="input-field" type="number" min="0" step="any" placeholder="مثال: 450" oninput="calcStep1()" />
+              </div>
+            </div>
+          </div>
+          <span class="form-hint" id="ship-mode-hint">تسعير تلقائي: يُحسب كمتوسط عبر ولايات الجزائر حسب الوزن أو جدولك المحفوظ.</span>
+        </div>
+      </div>
+
+      <div class="bottom-action">
+        <button class="btn-primary" onclick="saveStep1AndContinue()">حفظ ومتابعة ←</button>
+      </div>
+    </section>
+
+    <!-- 6. Step 2: Selling Price, Ads Toggle & Final Decision -->
+    <section id="screen-step2" class="screen">
+      <div class="header-bar">
+        <button class="btn-icon" onclick="showScreen('screen-step1')">← رجوع</button>
+        <div class="header-title">التسعير والقرار (2/2)</div>
+        <div style="width:60px;"></div>
+      </div>
+
+      <!-- Selling Price -->
+      <div class="card" style="margin-bottom:14px;">
+        <div class="input-auto" id="step2-unit-cost-banner" style="margin-bottom:12px;border-style:solid;border-color:#525252;color:#fff;text-align:center;">
+          تكلفة الحبة الواحدة (شراء + تغليف): 0 د.ج
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label class="form-label" for="p-sell-price">1. سعر بيع القطعة الواحدة (د.ج)</label>
+          <input id="p-sell-price" class="input-field" type="number" min="0" step="any" placeholder="مثال: 6500" oninput="calcStep2()" />
+          <div class="input-auto" id="p-total-sales-display" style="margin-top:8px;">مجموع بيع كل القطع: 0 د.ج</div>
+        </div>
+      </div>
+
+      <!-- Ads Toggle Card -->
+      <div class="card" style="margin-bottom:14px;">
+        <div class="toggle-header">
+          <div>
+            <div style="font-size:15px;font-weight:800;">2. تكلفة الإشهار</div>
+            <div style="font-size:11.5px;color:var(--muted);">فعّلها فقط إذا كنت ستصرف على الإعلانات</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="p-ads-enabled" onchange="toggleAds()" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div id="ads-fields" style="display:none;margin-top:14px;padding-top:12px;border-top:1px solid var(--border);">
+          <div class="form-group" style="margin-bottom:10px;">
+            <label class="form-label" for="p-ads-total">ميزانية الإشهار الإجمالية (د.ج)</label>
+            <input id="p-ads-total" class="input-field" type="number" min="0" step="any" placeholder="مثال: 15000" oninput="calcStep2()" />
+          </div>
+          <div class="row-2">
+            <div>
+              <label class="form-label" for="p-retour-rate" style="font-size:12px;">نسبة الروتور المتوقعة (%)</label>
+              <input id="p-retour-rate" class="input-field" type="number" min="0" max="99" step="1" value="20" oninput="calcStep2()" />
+            </div>
+            <div>
+              <label class="form-label" for="p-retour-fee" style="font-size:12px;">رسوم الطرد الراجع (د.ج)</label>
+              <input id="p-retour-fee" class="input-field" type="number" min="0" step="any" value="300" oninput="calcStep2()" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Final Decision Card -->
+      <div id="decision-card" class="decision-card warn">
+        <div class="decision-badge" id="decision-badge">أدخل سعر البيع لعرض القرار</div>
+        <div class="metrics-grid">
+          <div class="metric-box">
+            <div class="metric-label">صافي الربح الإجمالي</div>
+            <div class="metric-val" id="res-net-total">0 د.ج</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">الربح لكل قطعة</div>
+            <div class="metric-val" id="res-net-unit">0 د.ج</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">أقصى تكلفة إشهار للطلب (Max CPA)</div>
+            <div class="metric-val" id="res-max-cpa">0 د.ج</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">هامش الربح</div>
+            <div class="metric-val" id="res-margin">0%</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bottom-action">
+        <button class="btn-primary" onclick="finalizeAndSaveProduct()">حفظ</button>
+      </div>
+    </section>
+
+    <!-- 7. Product Detail & Monthly Calendar Tracking -->
+    <section id="screen-detail" class="screen">
+      <div class="header-bar">
+        <button class="btn-icon" onclick="goHome()">← رجوع</button>
+        <div class="header-title" id="detail-product-name">المنتج</div>
+        <button class="btn-icon" onclick="editCurrentProduct()">تعديل</button>
+      </div>
+      <!-- Single Period Selector Box -->
+      <div class="period-selector-card">
+        <button class="period-selector-btn" id="period-selector-btn" onclick="togglePeriodMenu()">
+          <span id="period-selected-label">الفترة: شهر</span>
+          <span id="period-menu-arrow">▾</span>
+        </button>
+        <div class="period-options-menu" id="period-options-menu">
+          <button class="period-option-btn" data-p="week" onclick="choosePeriodOption('week')"><span>أسبوع</span><span>›</span></button>
+          <button class="period-option-btn" data-p="half" onclick="choosePeriodOption('half')"><span>15 يوم</span><span>›</span></button>
+          <button class="period-option-btn active" data-p="month" onclick="choosePeriodOption('month')"><span>شهر</span><span>›</span></button>
+          <button class="period-option-btn" data-p="year" onclick="choosePeriodOption('year')"><span>سنة</span><span>›</span></button>
+        </div>
+      </div>
+
+      <!-- Unified Stats Box (Kept in place) -->
+      <div class="card" style="margin-bottom:14px;">
+        <div id="week-subtabs-wrap" class="week-subtabs" style="display:none;">
+          <button class="week-subtab active" data-w="1" onclick="selectWeek(1)">الأسبوع 1</button>
+          <button class="week-subtab" data-w="2" onclick="selectWeek(2)">الأسبوع 2</button>
+          <button class="week-subtab" data-w="3" onclick="selectWeek(3)">الأسبوع 3</button>
+          <button class="week-subtab" data-w="4" onclick="selectWeek(4)">الأسبوع 4</button>
+        </div>
+        <div class="metrics-grid">
+          <div class="metric-box"><div class="metric-label">توصيلات ناجحة</div><div class="metric-val" style="color:var(--green);" id="stat-delivered">0</div></div>
+          <div class="metric-box"><div class="metric-label">عدد الروتور</div><div class="metric-val" style="color:var(--red);" id="stat-retour">0</div></div>
+          <div class="metric-box"><div class="metric-label">نسبة الروتور</div><div class="metric-val" id="stat-rate">0%</div></div>
+          <div class="metric-box"><div class="metric-label">صافي الربح</div><div class="metric-val" id="stat-profit">0 د.ج</div></div>
+        </div>
+        <div id="retour-alert-banner" class="status-pill pill-amber" style="display:none;width:100%;text-align:center;margin-top:10px;"></div>
+        <label style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding-top:10px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);cursor:pointer;">
+          <span>خصم متوسط التوصيل (مكتب) من صافي الربح في الفترة</span>
+          <input type="checkbox" id="include-ship-in-profit" onchange="renderPeriodSummary()" />
+        </label>
+      </div>
+
+      <!-- Monthly Calendar -->
+      <div class="card" style="margin-bottom:14px;">
+        <div class="calendar-header">
+          <button class="btn-icon" onclick="changeMonth(-1)">‹</button>
+          <div class="calendar-month-title" id="cal-month-title">ديسمبر 2026</div>
+          <button class="btn-icon" onclick="changeMonth(1)">›</button>
+        </div>
+        <div class="calendar-weekdays">
+          <div>أحد</div><div>إثنين</div><div>ثلاثاء</div><div>أربعاء</div><div>خميس</div><div>جمعة</div><div>سبت</div>
+        </div>
+        <div class="calendar-grid" id="cal-grid"></div>
+        <div class="form-hint" style="text-align:center;margin-top:10px;">اضغط على أي يوم لتسجيل عدد التوصيلات الناجحة والروتور والولايات.</div>
+      </div>
+
+      <!-- Wilayas Tracking Card (Opens independent page) -->
+      <div class="period-selector-card" style="margin-bottom:14px;">
+        <button class="period-selector-btn" id="wilayas-log-btn" onclick="openWilayasLogPage()">
+          <span id="wilayas-log-label">سجل ولايات</span>
+          <span>›</span>
+        </button>
+      </div>
+
+      <!-- Product Image Card (Add once -> Delete or Change, photo shown on home only) -->
+      <div class="card" style="margin-bottom:14px;" id="product-photo-card">
+        <div id="photo-add-state">
+          <div style="font-size:15px;font-weight:800;margin-bottom:4px;">إضافة صورة منتج</div>
+          <div class="form-hint" style="margin-top:0;">صوّر المنتج مباشرة بالكاميرا أو اختره من معرض الصور والملفات.</div>
+          <div class="photo-actions-grid">
+            <button class="btn-primary" style="padding:11px 12px;font-size:13px;" onclick="triggerProductCamera()">📷 تصوير بالكاميرا</button>
+            <button class="btn-secondary" style="padding:11px 12px;font-size:13px;" onclick="triggerProductGallery()">🖼️ معرض الصور / الملفات</button>
+          </div>
+        </div>
+        <div id="photo-manage-state" style="display:none;">
+          <button class="btn-danger-outline" style="width:100%;padding:12px 14px;font-size:14px;font-weight:800;" onclick="openPhotoActionModal()">حذف أو تغيير صورة</button>
+        </div>
+        <input id="camera-file-input" type="file" accept="image/*" capture="environment" style="display:none;" onchange="handleImageSelected(event)" />
+        <input id="gallery-file-input" type="file" accept="image/*" style="display:none;" onchange="handleImageSelected(event)" />
+      </div>
+
+      <div style="display:flex;justify-content:center;margin-top:auto;">
+        <button class="btn-danger-outline" onclick="deleteCurrentProduct()">حذف هذا المنتج</button>
+      </div>
+    </section>
+
+    <!-- 8. Independent Wilayas Log Page -->
+    <section id="screen-wilayas-log" class="screen">
+      <div class="header-bar">
+        <button class="btn-icon" onclick="showScreen('screen-detail')">← رجوع</button>
+        <div class="header-title">سجل ولايات</div>
+        <div style="width:60px;"></div>
+      </div>
+      <div class="card" style="margin-bottom:14px;">
+        <div style="font-size:14px;font-weight:800;margin-bottom:6px;" id="wilayas-page-product-name">المنتج</div>
+        <div class="form-hint" style="margin-top:0;">كامل التواريخ المسجلة مع ولايات التوصيل الناجح والروتور.</div>
+      </div>
+      <div id="wilayas-page-list" style="display:flex;flex-direction:column;gap:8px;"></div>
+    </section>
+
+  </div>
+
+  <!-- Day Entry Modal -->
+  <div id="day-modal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-title" id="modal-day-title">تسجيل يوم</div>
+      <div class="form-group">
+        <label class="form-label" for="m-delivered">عدد التوصيلات الناجحة</label>
+        <input id="m-delivered" class="input-field" type="number" min="0" step="1" placeholder="0" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="m-deliv-wilayas">ولايات التوصيل الناجح (اختياري)</label>
+        <input id="m-deliv-wilayas" class="input-field" type="text" readonly onclick="openWilayaPicker('delivered')" placeholder="اضغط لاختيار الولايات (69)" style="cursor:pointer;" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="m-retour">عدد الروتور (المرتجع)</label>
+        <input id="m-retour" class="input-field" type="number" min="0" step="1" placeholder="0" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="m-ret-wilayas">ولايات الروتور (اختياري)</label>
+        <input id="m-ret-wilayas" class="input-field" type="text" readonly onclick="openWilayaPicker('retour')" placeholder="اضغط لاختيار الولايات (69)" style="cursor:pointer;" />
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <button class="btn-secondary" onclick="closeDayModal()">إلغاء</button>
+        <button class="btn-primary" onclick="saveDayEntry()">حفظ اليوم</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Logo Menu Modal -->
+  <div id="logo-menu-backdrop" class="logo-menu-backdrop" onclick="closeLogoMenu(event)">
+    <div class="logo-menu-card" onclick="event.stopPropagation()">
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <button class="logo-menu-item" onclick="openWilayaPricingModal()">
+          <span>🚚 تسعير توصيل</span>
+          <span>‹</span>
+        </button>
+        <button class="logo-menu-item" onclick="exportBackupJSON()">
+          <span>📤 تصدير نسخة احتياطية</span>
+          <span>‹</span>
+        </button>
+        <button class="logo-menu-item" onclick="triggerImportBackup()">
+          <span>📥 استيراد نسخة احتياطية</span>
+          <span>‹</span>
+        </button>
+      </div>
+      <input id="backup-file-input" type="file" accept=".json,application/json" style="display:none;" onchange="handleImportBackup(event)" />
+    </div>
+  </div>
+
+  <!-- Wilaya Shipping Pricing Modal (58 Wilayas) -->
+  <div id="wilaya-modal" class="modal-backdrop">
+    <div class="modal-card" style="max-width:440px;">
+      <div class="modal-title">تسعير توصيل الولايات (69 ولاية)</div>
+      <div style="display:grid;grid-template-columns:1.2fr 0.9fr 0.9fr;gap:8px;font-size:11px;color:var(--muted);font-weight:800;padding:0 10px;">
+        <div>الولاية</div>
+        <div style="text-align:center;">منزل (د.ج)</div>
+        <div style="text-align:center;">مكتب (د.ج)</div>
+      </div>
+      <div class="wilaya-list" id="wilaya-list"></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;">
+        <button class="btn-secondary" onclick="closeWilayaModal()">إغلاق</button>
+        <button class="btn-primary" onclick="saveWilayaPricing()">حفظ الأسعار</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Wilaya Multi-Select Picker Modal (69 Wilayas) -->
+  <div id="wilaya-picker-modal" class="modal-backdrop" style="z-index:160;">
+    <div class="modal-card" style="max-width:420px;">
+      <div class="modal-title" id="wilaya-picker-title">اختر الولايات</div>
+      <input id="wilaya-picker-search" class="input-field" type="text" placeholder="ابحث عن ولاية..." oninput="renderWilayaPickerList()" style="margin-bottom:10px;padding:10px 12px;font-size:13px;" />
+      <div class="wilaya-list" id="wilaya-picker-list" style="max-height:48vh;"></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;">
+        <button class="btn-secondary" onclick="closeWilayaPicker()">إلغاء</button>
+        <button class="btn-primary" onclick="confirmWilayaPicker()">تأكيد الاختيار</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Photo Action Modal (Delete or Change) -->
+  <div id="photo-action-modal" class="modal-backdrop" style="z-index:165;" onclick="closePhotoActionModal(event)">
+    <div class="modal-card" style="max-width:340px;" onclick="event.stopPropagation()">
+      <div class="modal-title">حذف أو تغيير صورة</div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <button class="btn-secondary" onclick="chooseChangeProductPhoto()">تغيير صورة</button>
+        <button class="btn-danger-outline" style="width:100%;padding:12px 14px;font-size:14px;font-weight:800;" onclick="deleteCurrentProductPhoto()">حذف صورة</button>
+        <button class="btn-secondary" onclick="closePhotoActionModal()">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast">تم الحفظ</div>
+
+  <script>
+    const STORAGE_KEY_NAME = 'hesabek_merchant_name';
+    const STORAGE_KEY_PRODUCTS = 'hesabek_products_v2';
+    const STORAGE_KEY_DRAFT = 'hesabek_draft_v2';
+
+    const MONTH_NAMES = [
+      'جانفي', 'فيفري', 'مارس', 'أفريل', 'ماي', 'جوان',
+      'جويلية', 'أوت', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'
+    ];
+
+    let products = [];
+    let currentDraft = null;
+    let editingProductId = null;
+    let activeProductId = null;
+    let activePeriod = 'month';
+    let calYear = new Date().getFullYear();
+    let calMonth = new Date().getMonth();
+    let selectedDateKey = null;
+
+    function fmt(n) {
+      const val = Number.isFinite(n) ? Math.round(n) : 0;
+      return val.toLocaleString('en-US') + ' د.ج';
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2000);
+    }
+
+    function showScreen(id) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      window.scrollTo(0, 0);
+    }
+
+    function loadStorage() {
+      try {
+        products = JSON.parse(localStorage.getItem(STORAGE_KEY_PRODUCTS) || '[]');
+      } catch {
+        products = [];
+      }
+    }
+
+    function saveProducts() {
+      localStorage.setItem(STORAGE_KEY_PRODUCTS, JSON.stringify(products));
+    }
+
+
+    const STORAGE_KEY_WILAYAS = 'hesabek_wilayas_pricing_v2_69';
+    const ALGERIA_WILAYAS = [
+      'أدرار','الشلف','الأغواط','أم البواقي','باتنة','بجاية','بسكرة','بشار','البليدة','البويرة',
+      'تمنراست','تبسة','تلمسان','تيارت','تيزي وزو','الجزائر','الجلفة','جيجل','سطيف','سعيدة',
+      'سكيكدة','سيدي بلعباس','عنابة','قالمة','قسنطينة','المدية','مستغانم','المسيلة','معسكر','ورقلة',
+      'وهران','البيض','إليزي','برج بوعريريج','بومرداس','الطارف','تندوف','تيسمسيلت','الوادي','خنشلة',
+      'سوق أهراس','تيبازة','ميلة','عين الدفلى','النعامة','عين تموشنت','غرداية','غليزان','تيميمون','برج باجي مختار',
+      'أولاد جلال','بني عباس','إن صالح','إن قزام','تقرت','جانت','المغير','المنيعة',
+      'أفلو','بريكة','قصر الشلالة','مسعد','عين وسارة','بوسعادة','الأبيض سيدي الشيخ','القنطرة','بئر العاتر','العريشة','قصر البخاري'
+    ];
+
+    let wilayaPricing = {};
+    let shippingMode = 'auto';
+
+    function loadWilayaPricing() {
+      try {
+        wilayaPricing = JSON.parse(localStorage.getItem(STORAGE_KEY_WILAYAS) || '{}');
+      } catch {
+        wilayaPricing = {};
+      }
+      ALGERIA_WILAYAS.forEach((w, idx) => {
+        if (!wilayaPricing[w]) {
+          const isSouth = idx >= 48 || [0,7,10,31,32,36,38,44,46].includes(idx);
+          wilayaPricing[w] = {
+            home: isSouth ? 1050 : 650,
+            desk: isSouth ? 750 : 450
+          };
+        }
+      });
+    }
+
+    function toggleLogoMenu() {
+      document.getElementById('logo-menu-backdrop').classList.add('active');
+    }
+
+    function closeLogoMenu(e) {
+      if (!e || e.target.id === 'logo-menu-backdrop') {
+        document.getElementById('logo-menu-backdrop').classList.remove('active');
+      }
+    }
+
+    function openWilayaPricingModal() {
+      document.getElementById('logo-menu-backdrop').classList.remove('active');
+      loadWilayaPricing();
+      const list = document.getElementById('wilaya-list');
+      list.innerHTML = '';
+      ALGERIA_WILAYAS.forEach((w, i) => {
+        const item = wilayaPricing[w] || { home: 650, desk: 450 };
+        const row = document.createElement('div');
+        row.className = 'wilaya-row';
+        row.innerHTML = `
+          <div class="wilaya-name">${escapeHtml(w)}</div>
+          <input class="wilaya-input" id="w-home-${i}" type="number" min="0" value="${item.home}" />
+          <input class="wilaya-input" id="w-desk-${i}" type="number" min="0" value="${item.desk}" />
+        `;
+        list.appendChild(row);
+      });
+      document.getElementById('wilaya-modal').classList.add('active');
+    }
+
+    function closeWilayaModal() {
+      document.getElementById('wilaya-modal').classList.remove('active');
+    }
+
+    function saveWilayaPricing() {
+      ALGERIA_WILAYAS.forEach((w, i) => {
+        const home = Math.max(0, parseFloat(document.getElementById('w-home-' + i).value) || 0);
+        const desk = Math.max(0, parseFloat(document.getElementById('w-desk-' + i).value) || 0);
+        wilayaPricing[w] = { home, desk };
+      });
+      localStorage.setItem(STORAGE_KEY_WILAYAS, JSON.stringify(wilayaPricing));
+      closeWilayaModal();
+      calcStep1();
+      showToast('تم حفظ تسعير الولايات');
+    }
+
+    function setShippingMode(mode) {
+      shippingMode = mode;
+      document.getElementById('mode-auto-pill').classList.toggle('active', mode === 'auto');
+      document.getElementById('mode-manual-pill').classList.toggle('active', mode === 'manual');
+      document.getElementById('manual-ship-box').style.display = mode === 'manual' ? 'block' : 'none';
+      document.getElementById('ship-mode-hint').textContent = mode === 'auto'
+        ? 'تسعير تلقائي: يُحسب كمتوسط عبر الولايات حسب الوزن وجدولك المحفوظ.'
+        : 'تسعير يدوي: أدخل المتوسط الذي تخدم به مباشرة للمنزل والمكتب.';
+      calcStep1();
+    }
+
+    function getWilayaAverageShipping() {
+      loadWilayaPricing();
+      const vals = Object.values(wilayaPricing);
+      if (!vals.length) return { home: 600, desk: 400 };
+      const sumHome = vals.reduce((a, b) => a + (b.home || 0), 0);
+      const sumDesk = vals.reduce((a, b) => a + (b.desk || 0), 0);
+      return {
+        home: Math.round(sumHome / vals.length),
+        desk: Math.round(sumDesk / vals.length)
+      };
+    }
+
+    function estimateShipping(weightKg) {
+      if (shippingMode === 'manual') {
+        const mh = parseFloat(document.getElementById('p-manual-home')?.value) || 0;
+        const md = parseFloat(document.getElementById('p-manual-desk')?.value) || 0;
+        return { home: mh, desk: md };
+      }
+      const w = parseFloat(weightKg);
+      if (!w || w <= 0) return { home: 0, desk: 0 };
+      let homeBase = 600;
+      let deskBase = 400;
+      if (w > 5) {
+        const extra = Math.ceil(w - 5) * 60;
+        homeBase += extra;
+        deskBase += extra;
+      }
+      return { home: homeBase, desk: deskBase };
+    }
+
+    // Startup flow
+    window.addEventListener('DOMContentLoaded', () => {
+      loadStorage();
+      loadWilayaPricing();
+      setTimeout(() => {
+        const savedName = localStorage.getItem(STORAGE_KEY_NAME);
+        if (!savedName) {
+          showScreen('screen-onboarding');
+        } else {
+          document.getElementById('home-greeting').textContent = 'أهلاً بك، ' + savedName;
+          goHome();
+        }
+      }, 2000);
+    });
+
+    function renderDetailPhoto(p) {
+      const addState = document.getElementById('photo-add-state');
+      const manageState = document.getElementById('photo-manage-state');
+      if (p && p.photo) {
+        if (addState) addState.style.display = 'none';
+        if (manageState) manageState.style.display = 'block';
+      } else {
+        if (addState) addState.style.display = 'block';
+        if (manageState) manageState.style.display = 'none';
+      }
+    }
+
+    function openPhotoActionModal() {
+      document.getElementById('photo-action-modal').classList.add('active');
+    }
+
+    function closePhotoActionModal(e) {
+      if (!e || e.target.id === 'photo-action-modal' || !e.target) {
+        document.getElementById('photo-action-modal').classList.remove('active');
+      }
+    }
+
+    function chooseChangeProductPhoto() {
+      closePhotoActionModal();
+      triggerProductGallery();
+    }
+
+    function deleteCurrentProductPhoto() {
+      if (!activeProductId) return;
+      const p = products.find(x => x.id === activeProductId);
+      if (!p) return;
+      delete p.photo;
+      saveProducts();
+      closePhotoActionModal();
+      renderDetailPhoto(p);
+      renderHome();
+      showToast('تم حذف صورة المنتج');
+    }
+
+    function triggerProductCamera() {
+      const el = document.getElementById('camera-file-input');
+      el.value = '';
+      el.click();
+    }
+
+    function triggerProductGallery() {
+      const el = document.getElementById('gallery-file-input');
+      el.value = '';
+      el.click();
+    }
+
+    function handleImageSelected(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file || !activeProductId) return;
+      const p = products.find(x => x.id === activeProductId);
+      if (!p) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const maxSide = 640;
+          let w = img.width;
+          let h = img.height;
+          if (w > h && w > maxSide) {
+            h = Math.round((h * maxSide) / w);
+            w = maxSide;
+          } else if (h >= w && h > maxSide) {
+            w = Math.round((w * maxSide) / h);
+            h = maxSide;
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          p.photo = canvas.toDataURL('image/jpeg', 0.72);
+          saveProducts();
+          renderDetailPhoto(p);
+          renderHome();
+          showToast('تم حفظ صورة المنتج');
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveMerchantName() {
+      const name = document.getElementById('merchant-name-input').value.trim();
+      if (!name) {
+        showToast('اكتب اسمك أولاً');
+        return;
+      }
+      localStorage.setItem(STORAGE_KEY_NAME, name);
+      document.getElementById('welcome-message').textContent = 'مرحباً بك يا ' + name + '!';
+      document.getElementById('home-greeting').textContent = 'أهلاً بك، ' + name;
+      showScreen('screen-welcome');
+      setTimeout(() => goHome(), 1800);
+    }
+
+    function goHome() {
+      renderHome();
+      showScreen('screen-home');
+    }
+
+    function renderHome() {
+      const emptyWrap = document.getElementById('home-empty');
+      const grid = document.getElementById('home-grid');
+
+      if (!products.length) {
+        emptyWrap.style.display = 'flex';
+        grid.style.display = 'none';
+        return;
+      }
+
+      emptyWrap.style.display = 'none';
+      grid.style.display = 'grid';
+      grid.innerHTML = '';
+
+      products.forEach(p => {
+        const totalDeliv = Object.values(p.logs || {}).reduce((acc, d) => acc + (d.delivered || 0), 0);
+        const totalRet = Object.values(p.logs || {}).reduce((acc, d) => acc + (d.retour || 0), 0);
+        const remainingStock = Math.max(0, (p.qty || 0) - totalDeliv);
+        let stockClass = 'pill-green';
+        let stockLabel = `متوفر (${remainingStock})`;
+        if (remainingStock <= 0) {
+          stockClass = 'pill-red';
+          stockLabel = 'غير متوفر';
+        } else if (remainingStock <= 10) {
+          stockClass = 'pill-amber';
+          stockLabel = `قريب يخلص (${remainingStock})`;
+        }
+
+        const statusClass = p.decisionStatus === 'good' ? 'pill-green' : (p.decisionStatus === 'bad' ? 'pill-red' : 'pill-amber');
+        const statusLabel = p.decisionStatus === 'good' ? 'مناسب للشراء' : (p.decisionStatus === 'bad' ? 'تجنّب الشراء' : 'بحذر');
+
+        const card = document.createElement('div');
+        card.className = 'product-card';
+        card.onclick = () => openProductDetail(p.id);
+        const thumbHtml = p.photo
+          ? `<img class="product-card-thumb" src="${p.photo}" alt="${escapeHtml(p.name)}" />`
+          : `<div class="product-card-thumb-placeholder">بدون صورة</div>`;
+        card.innerHTML = `
+          <div>
+            ${thumbHtml}
+            <div class="product-card-name">${escapeHtml(p.name)}</div>
+            <div class="product-card-meta">
+              الكمية: ${p.qty} قطعة<br>
+              البيع: ${fmt(p.sellPrice)}<br>
+              مُسجل: ${totalDeliv} ناجح / ${totalRet} روتور
+            </div>
+          </div>
+          <div class="badges-row">
+            <span class="status-pill ${statusClass}">${statusLabel}</span>
+            <span class="status-pill ${stockClass}">${stockLabel}</span>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      const addCard = document.createElement('div');
+      addCard.className = 'add-product-card';
+      addCard.onclick = openStep1New;
+      addCard.innerHTML = `
+        <div class="plus-circle">+</div>
+        <div style="font-size:14px;font-weight:800;">إضافة منتج آخر</div>
+      `;
+      grid.appendChild(addCard);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, s => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[s]));
+    }
+
+    // Step 1
+    function openStep1New() {
+      editingProductId = null;
+      document.getElementById('step1-title').textContent = 'إضافة منتج (1/2)';
+      const savedDraft = localStorage.getItem(STORAGE_KEY_DRAFT);
+      if (savedDraft) {
+        try {
+          const d = JSON.parse(savedDraft);
+          fillStep1(d);
+        } catch {
+          fillStep1({});
+        }
+      } else {
+        fillStep1({});
+      }
+      showScreen('screen-step1');
+    }
+
+    function fillStep1(d) {
+      document.getElementById('p-name').value = d.name || '';
+      document.getElementById('p-qty').value = d.qty || '';
+      document.getElementById('p-total-buy').value = d.totalBuy || '';
+      document.getElementById('p-pack-unit').value = d.packUnit || '';
+      document.getElementById('p-weight').value = d.weight || '';
+      document.getElementById('p-manual-home').value = d.manualShipHome || '';
+      document.getElementById('p-manual-desk').value = d.manualShipDesk || '';
+      setShippingMode(d.shippingMode === 'manual' ? 'manual' : 'auto');
+      calcStep1();
+    }
+
+    function calcStep1() {
+      const qty = parseFloat(document.getElementById('p-qty').value) || 0;
+      const totalBuy = parseFloat(document.getElementById('p-total-buy').value) || 0;
+      const packUnit = parseFloat(document.getElementById('p-pack-unit').value) || 0;
+      const weight = parseFloat(document.getElementById('p-weight').value) || 0;
+
+      const unitBuy = qty > 0 ? totalBuy / qty : 0;
+      const packTotal = qty * packUnit;
+      const ship = estimateShipping(weight);
+
+      const unitLanded = unitBuy + packUnit;
+      document.getElementById('p-unit-buy-display').textContent = fmt(unitBuy);
+      document.getElementById('p-pack-total-display').textContent = 'مجموع التغليف لكل القطع: ' + fmt(packTotal);
+      document.getElementById('p-unit-landed-display').textContent = 'إجمالي تكلفة الحبة الواحدة (شراء + تغليف): ' + fmt(unitLanded);
+      document.getElementById('p-ship-home-display').textContent = fmt(ship.home);
+      document.getElementById('p-ship-desk-display').textContent = fmt(ship.desk);
+
+      if (!editingProductId) {
+        localStorage.setItem(STORAGE_KEY_DRAFT, JSON.stringify({
+          name: document.getElementById('p-name').value,
+          qty: document.getElementById('p-qty').value,
+          totalBuy: document.getElementById('p-total-buy').value,
+          packUnit: document.getElementById('p-pack-unit').value,
+          weight: document.getElementById('p-weight').value
+        }));
+      }
+    }
+
+    function saveStep1AndContinue() {
+      const name = document.getElementById('p-name').value.trim();
+      const qty = parseInt(document.getElementById('p-qty').value, 10) || 0;
+      const totalBuy = parseFloat(document.getElementById('p-total-buy').value) || 0;
+      const packUnit = parseFloat(document.getElementById('p-pack-unit').value) || 0;
+      const weight = parseFloat(document.getElementById('p-weight').value) || 0;
+
+      if (!name) { showToast('أدخل اسم المنتج'); return; }
+      if (qty <= 0) { showToast('أدخل عدد القطع'); return; }
+
+      const ship = estimateShipping(weight);
+      const existing = editingProductId ? products.find(x => x.id === editingProductId) : null;
+
+      currentDraft = {
+        id: existing ? existing.id : 'p_' + Date.now(),
+        name,
+        qty,
+        totalBuy,
+        unitBuy: totalBuy / qty,
+        packUnit,
+        packTotal: packUnit * qty,
+        weight,
+        shippingMode,
+        manualShipHome: parseFloat(document.getElementById('p-manual-home')?.value) || 0,
+        manualShipDesk: parseFloat(document.getElementById('p-manual-desk')?.value) || 0,
+        shipHome: ship.home,
+        shipDesk: ship.desk,
+        sellPrice: existing ? existing.sellPrice : '',
+        adsEnabled: existing ? !!existing.adsEnabled : false,
+        adsTotal: existing ? (existing.adsTotal || '') : '',
+        retourRate: existing ? (existing.retourRate ?? 20) : 20,
+        retourFee: existing ? (existing.retourFee ?? 300) : 300,
+        logs: existing ? (existing.logs || {}) : {}
+      };
+
+      const unitLanded = currentDraft.unitBuy + currentDraft.packUnit;
+      currentDraft.unitLanded = unitLanded;
+      document.getElementById('step2-unit-cost-banner').textContent = 'تكلفة الحبة الواحدة (شراء + تغليف): ' + fmt(unitLanded);
+      document.getElementById('p-sell-price').value = currentDraft.sellPrice;
+      document.getElementById('p-ads-enabled').checked = currentDraft.adsEnabled;
+      document.getElementById('p-ads-total').value = currentDraft.adsTotal;
+      document.getElementById('p-retour-rate').value = currentDraft.retourRate;
+      document.getElementById('p-retour-fee').value = currentDraft.retourFee;
+      toggleAds();
+      calcStep2();
+      showScreen('screen-step2');
+    }
+
+    function toggleAds() {
+      const enabled = document.getElementById('p-ads-enabled').checked;
+      document.getElementById('ads-fields').style.display = enabled ? 'block' : 'none';
+      calcStep2();
+    }
+
+    function calcStep2() {
+      if (!currentDraft) return;
+      const qty = currentDraft.qty;
+      const sellPrice = parseFloat(document.getElementById('p-sell-price').value) || 0;
+      const adsEnabled = document.getElementById('p-ads-enabled').checked;
+      const adsTotal = adsEnabled ? (parseFloat(document.getElementById('p-ads-total').value) || 0) : 0;
+      const retourRate = adsEnabled ? (parseFloat(document.getElementById('p-retour-rate').value) || 0) : 0;
+      const retourFee = adsEnabled ? (parseFloat(document.getElementById('p-retour-fee').value) || 0) : 0;
+
+      const totalSales = sellPrice * qty;
+      document.getElementById('p-total-sales-display').textContent = 'مجموع بيع كل القطع: ' + fmt(totalSales);
+
+      const estRetourCount = adsEnabled ? Math.round(qty * (retourRate / 100)) : 0;
+      const estRetourCost = estRetourCount * retourFee;
+      const baseCosts = currentDraft.totalBuy + currentDraft.packTotal;
+      const netTotal = totalSales - baseCosts - adsTotal - estRetourCost;
+      const netUnit = qty > 0 ? netTotal / qty : 0;
+      const margin = totalSales > 0 ? (netTotal / totalSales) * 100 : 0;
+      const maxCpa = qty > 0 ? Math.max(0, (totalSales - baseCosts - estRetourCost) / qty) : 0;
+
+      document.getElementById('res-net-total').textContent = fmt(netTotal);
+      document.getElementById('res-net-unit').textContent = fmt(netUnit);
+      document.getElementById('res-max-cpa').textContent = fmt(maxCpa);
+      document.getElementById('res-margin').textContent = Math.round(margin) + '%';
+
+      const card = document.getElementById('decision-card');
+      const badge = document.getElementById('decision-badge');
+      card.classList.remove('good', 'warn', 'bad');
+
+      let status = 'warn';
+      if (sellPrice <= 0) {
+        status = 'warn';
+        badge.textContent = 'أدخل سعر البيع لعرض القرار';
+      } else if (netTotal > 0 && margin >= 20) {
+        status = 'good';
+        badge.textContent = 'قرار نهائي: مناسب للشراء ✅';
+      } else if (netTotal > 0) {
+        status = 'warn';
+        badge.textContent = 'قرار نهائي: بحذر (هامش ربح ضعيف) ⚠️';
+      } else {
+        status = 'bad';
+        badge.textContent = 'قرار نهائي: تجنّب الشراء (خسارة) ❌';
+      }
+      card.classList.add(status);
+
+      currentDraft.sellPrice = sellPrice;
+      currentDraft.adsEnabled = adsEnabled;
+      currentDraft.adsTotal = adsTotal;
+      currentDraft.retourRate = retourRate;
+      currentDraft.retourFee = retourFee;
+      currentDraft.decisionStatus = status;
+      currentDraft.netUnitEst = netUnit;
+    }
+
+    function finalizeAndSaveProduct() {
+      if (!currentDraft) return;
+      if (!currentDraft.sellPrice || currentDraft.sellPrice <= 0) {
+        showToast('أدخل سعر بيع القطعة أولاً');
+        return;
+      }
+
+      const idx = products.findIndex(p => p.id === currentDraft.id);
+      if (idx >= 0) {
+        products[idx] = currentDraft;
+      } else {
+        products.push(currentDraft);
+      }
+
+      saveProducts();
+      localStorage.removeItem(STORAGE_KEY_DRAFT);
+      showToast('تم حفظ المنتج بنجاح');
+      goHome();
+    }
+
+    // Detail & Calendar
+    function openProductDetail(id) {
+      activeProductId = id;
+      const p = products.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById('detail-product-name').textContent = p.name;
+      renderDetailPhoto(p);
+      const now = new Date();
+      calYear = now.getFullYear();
+      calMonth = now.getMonth();
+      renderCalendar();
+      renderPeriodSummary();
+      showScreen('screen-detail');
+    }
+
+    function editCurrentProduct() {
+      const p = products.find(x => x.id === activeProductId);
+      if (!p) return;
+      editingProductId = p.id;
+      document.getElementById('step1-title').textContent = 'تعديل المنتج (1/2)';
+      fillStep1(p);
+      showScreen('screen-step1');
+    }
+
+    function deleteCurrentProduct() {
+      if (!activeProductId) return;
+      if (!confirm('هل تريد حذف هذا المنتج نهائياً؟')) return;
+      products = products.filter(p => p.id !== activeProductId);
+      saveProducts();
+      showToast('تم حذف المنتج');
+      goHome();
+    }
+
+    function changeMonth(delta) {
+      calMonth += delta;
+      if (calMonth < 0) { calMonth = 11; calYear--; }
+      if (calMonth > 11) { calMonth = 0; calYear++; }
+      renderCalendar();
+      renderPeriodSummary();
+    }
+
+    function dateKey(y, m, d) {
+      return `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+    }
+
+    function renderCalendar() {
+      const p = products.find(x => x.id === activeProductId);
+      if (!p) return;
+
+      document.getElementById('cal-month-title').textContent = `${MONTH_NAMES[calMonth]} ${calYear}`;
+      const grid = document.getElementById('cal-grid');
+      grid.innerHTML = '';
+
+      const firstDay = new Date(calYear, calMonth, 1).getDay();
+      const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+
+      for (let i = 0; i < firstDay; i++) {
+        const empty = document.createElement('div');
+        empty.className = 'day-cell empty';
+        grid.appendChild(empty);
+      }
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const key = dateKey(calYear, calMonth, d);
+        const log = (p.logs && p.logs[key]) ? p.logs[key] : null;
+        const cell = document.createElement('div');
+        cell.className = 'day-cell';
+        if (log) {
+          if (log.delivered > 0) cell.classList.add('has-data');
+          else if (log.retour > 0) cell.classList.add('has-retour-only');
+        }
+        cell.innerHTML = `<span>${d}</span>${log ? `<span class="day-dot">${log.delivered}/${log.retour}</span>` : ''}`;
+        cell.onclick = () => openDayModal(key, d);
+        grid.appendChild(cell);
+      }
+    }
+
+
+    let pickerTargetType = 'delivered';
+    let pickerSelectedSet = new Set();
+
+    function openWilayaPicker(type) {
+      pickerTargetType = type;
+      const inputId = type === 'delivered' ? 'm-deliv-wilayas' : 'm-ret-wilayas';
+      const currentVal = stripWilayaNumbers(document.getElementById(inputId).value || '');
+      pickerSelectedSet = new Set(
+        currentVal.split('،').map(s => s.trim()).filter(Boolean)
+      );
+      document.getElementById('wilaya-picker-title').textContent =
+        type === 'delivered' ? 'اختر ولايات التوصيل الناجح (69)' : 'اختر ولايات الروتور (69)';
+      document.getElementById('wilaya-picker-search').value = '';
+      renderWilayaPickerList();
+      document.getElementById('wilaya-picker-modal').classList.add('active');
+    }
+
+    function renderWilayaPickerList() {
+      const q = (document.getElementById('wilaya-picker-search').value || '').trim().toLowerCase();
+      const list = document.getElementById('wilaya-picker-list');
+      list.innerHTML = '';
+      ALGERIA_WILAYAS.forEach(w => {
+        if (q && !w.toLowerCase().includes(q)) return;
+        const checked = pickerSelectedSet.has(w);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'period-option-btn' + (checked ? ' active' : '');
+        btn.innerHTML = `<span>${escapeHtml(w)}</span><span>${checked ? '✓' : '+'}</span>`;
+        btn.onclick = () => {
+          if (pickerSelectedSet.has(w)) pickerSelectedSet.delete(w);
+          else pickerSelectedSet.add(w);
+          renderWilayaPickerList();
+        };
+        list.appendChild(btn);
+      });
+    }
+
+    function closeWilayaPicker() {
+      document.getElementById('wilaya-picker-modal').classList.remove('active');
+    }
+
+    function confirmWilayaPicker() {
+      const inputId = pickerTargetType === 'delivered' ? 'm-deliv-wilayas' : 'm-ret-wilayas';
+      document.getElementById(inputId).value = Array.from(pickerSelectedSet).join('، ');
+      closeWilayaPicker();
+    }
+
+    function openDayModal(key, dayNum) {
+      const p = products.find(x => x.id === activeProductId);
+      if (!p) return;
+      selectedDateKey = key;
+      const log = (p.logs && p.logs[key]) ? p.logs[key] : { delivered: '', retour: '' };
+      document.getElementById('modal-day-title').textContent = `تسجيل يوم ${dayNum} ${MONTH_NAMES[calMonth]} ${calYear}`;
+      document.getElementById('m-delivered').value = log.delivered;
+      document.getElementById('m-retour').value = log.retour;
+      document.getElementById('m-deliv-wilayas').value = log.deliveredWilayas || '';
+      document.getElementById('m-ret-wilayas').value = log.retourWilayas || '';
+      document.getElementById('day-modal').classList.add('active');
+    }
+
+    function closeDayModal() {
+      document.getElementById('day-modal').classList.remove('active');
+    }
+
+    function saveDayEntry() {
+      const p = products.find(x => x.id === activeProductId);
+      if (!p || !selectedDateKey) return;
+      const delivered = Math.max(0, parseInt(document.getElementById('m-delivered').value, 10) || 0);
+      const retour = Math.max(0, parseInt(document.getElementById('m-retour').value, 10) || 0);
+      const deliveredWilayas = document.getElementById('m-deliv-wilayas').value.trim();
+      const retourWilayas = document.getElementById('m-ret-wilayas').value.trim();
+      if (!p.logs) p.logs = {};
+      if (delivered === 0 && retour === 0 && !deliveredWilayas && !retourWilayas) {
+        delete p.logs[selectedDateKey];
+      } else {
+        p.logs[selectedDateKey] = { delivered, retour, deliveredWilayas, retourWilayas };
+      }
+      saveProducts();
+      closeDayModal();
+      renderCalendar();
+      renderPeriodSummary();
+      showToast('تم تسجيل اليوم');
+    }
+    let selectedWeek = 1;
+    let currentPeriodMode = 'month';
+    const PERIOD_LABELS = {
+      week: 'أسبوع',
+      half: '15 يوم',
+      month: 'شهر',
+      year: 'سنة'
+    };
+
+    function togglePeriodMenu() {
+      const menu = document.getElementById('period-options-menu');
+      const arrow = document.getElementById('period-menu-arrow');
+      const isOpen = menu.classList.contains('open');
+      menu.classList.toggle('open', !isOpen);
+      arrow.textContent = !isOpen ? '▴' : '▾';
+    }
+
+    function choosePeriodOption(period) {
+      currentPeriodMode = period;
+      document.querySelectorAll('.period-option-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.p === period);
+      });
+      document.getElementById('period-selected-label').textContent = 'الفترة: ' + PERIOD_LABELS[period];
+      document.getElementById('week-subtabs-wrap').style.display = period === 'week' ? 'grid' : 'none';
+      document.getElementById('period-options-menu').classList.remove('open');
+      document.getElementById('period-menu-arrow').textContent = '▾';
+      renderPeriodSummary();
+    }
+
+    function selectWeek(weekNum) {
+      selectedWeek = weekNum;
+      document.querySelectorAll('.week-subtab').forEach(btn => {
+        btn.classList.toggle('active', Number(btn.dataset.w) === weekNum);
+      });
+      renderPeriodSummary();
+    }
+
+    function computeStatsForLogs(p, filterFn) {
+      let deliv = 0;
+      let ret = 0;
+      Object.entries(p.logs || {}).forEach(([k, v]) => {
+        const parts = k.split('-').map(Number);
+        if (parts.length !== 3) return;
+        const [y, m, d] = parts;
+        if (filterFn(y, m - 1, d)) {
+          deliv += (v.delivered || 0);
+          ret += (v.retour || 0);
+        }
+      });
+      const totalAttempts = deliv + ret;
+      const rate = totalAttempts > 0 ? Math.round((ret / totalAttempts) * 100) : 0;
+      const includeShip = !!document.getElementById('include-ship-in-profit')?.checked;
+      const shipCost = includeShip ? (p.shipDesk || 0) : 0;
+      const unitProfit = (p.sellPrice || 0) - (p.unitBuy || 0) - (p.packUnit || 0) - shipCost;
+      const retourFee = p.adsEnabled ? (p.retourFee || 0) : 0;
+      const profit = (deliv * unitProfit) - (ret * retourFee);
+      return { deliv, ret, rate, profit };
+    }
+
+
+    function stripWilayaNumbers(text) {
+      return String(text || '').replace(/(^|[،,\s]+)\d{1,2}\s+/g, '$1').trim();
+    }
+
+    function openWilayasLogPage() {
+      const p = products.find(x => x.id === activeProductId);
+      if (!p) return;
+      document.getElementById('wilayas-page-product-name').textContent = p.name;
+      const list = document.getElementById('wilayas-page-list');
+      const entries = Object.entries(p.logs || {})
+        .filter(([, v]) => v && (v.deliveredWilayas || v.retourWilayas))
+        .sort((a, b) => b[0].localeCompare(a[0]));
+
+      const delivCount = {};
+      const retCount = {};
+      entries.forEach(([, v]) => {
+        stripWilayaNumbers(v.deliveredWilayas).split('،').map(s => s.trim()).filter(Boolean).forEach(w => {
+          delivCount[w] = (delivCount[w] || 0) + 1;
+        });
+        stripWilayaNumbers(v.retourWilayas).split('،').map(s => s.trim()).filter(Boolean).forEach(w => {
+          retCount[w] = (retCount[w] || 0) + 1;
+        });
+      });
+      const topDeliv = Object.entries(delivCount).sort((a, b) => b[1] - a[1])[0];
+      const topRet = Object.entries(retCount).sort((a, b) => b[1] - a[1])[0];
+
+      if (!entries.length) {
+        list.innerHTML = `<div class="card"><div class="product-card-meta">لم يتم تسجيل ولايات بعد. اضغط على أي يوم في التقويم لإضافة الولايات.</div></div>`;
+      } else {
+        const summaryHtml = `
+          <div class="card" style="margin-bottom:4px;">
+            <div class="metrics-grid">
+              <div class="metric-box">
+                <div class="metric-label">أكثر ولاية ناجحة</div>
+                <div class="metric-val" style="color:var(--green);font-size:13px;">${topDeliv ? escapeHtml(topDeliv[0]) : '—'}</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-label">أكثر ولاية روتور</div>
+                <div class="metric-val" style="color:var(--red);font-size:13px;">${topRet ? escapeHtml(topRet[0]) : '—'}</div>
+              </div>
+            </div>
+          </div>`;
+        const itemsHtml = entries.map(([day, v]) => {
+          const parts = [];
+          const cleanDeliv = stripWilayaNumbers(v.deliveredWilayas);
+          const cleanRet = stripWilayaNumbers(v.retourWilayas);
+          if (cleanDeliv) parts.push(`<span style="color:var(--green);font-weight:700;">ناجح: ${escapeHtml(cleanDeliv)}</span>`);
+          if (cleanRet) parts.push(`<span style="color:var(--red);font-weight:700;">روتور: ${escapeHtml(cleanRet)}</span>`);
+          return `<div class="card" style="display:flex;flex-direction:column;gap:6px;"><div style="font-weight:800;color:#fff;">${day}</div><div style="font-size:13px;line-height:1.6;">${parts.join(' — ')}</div></div>`;
+        }).join('');
+        list.innerHTML = summaryHtml + itemsHtml;
+      }
+      showScreen('screen-wilayas-log');
+    }
+
+    function renderWilayasLogSummary(p) {
+      const label = document.getElementById('wilayas-log-label');
+      if (label) label.textContent = 'سجل ولايات';
+    }
+
+    function renderPeriodSummary() {
+      const p = products.find(x => x.id === activeProductId);
+      if (!p) return;
+
+      let stats;
+      if (currentPeriodMode === 'week') {
+        const wStart = (selectedWeek - 1) * 7 + 1;
+        const wEnd = selectedWeek === 4 ? 31 : selectedWeek * 7;
+        stats = computeStatsForLogs(p, (y, m, d) =>
+          y === calYear && m === calMonth && d >= wStart && d <= wEnd
+        );
+      } else if (currentPeriodMode === 'half') {
+        stats = computeStatsForLogs(p, (y, m, d) =>
+          y === calYear && m === calMonth && d >= 1 && d <= 15
+        );
+      } else if (currentPeriodMode === 'month') {
+        stats = computeStatsForLogs(p, (y, m) =>
+          y === calYear && m === calMonth
+        );
+      } else {
+        stats = computeStatsForLogs(p, (y) => y === calYear);
+      }
+
+      document.getElementById('stat-delivered').textContent = stats.deliv;
+      document.getElementById('stat-retour').textContent = stats.ret;
+      document.getElementById('stat-rate').textContent = stats.rate + '%';
+      document.getElementById('stat-profit').textContent = fmt(stats.profit);
+
+      const alertBanner = document.getElementById('retour-alert-banner');
+      if (alertBanner) {
+        const targetRate = p.retourRate ?? 20;
+        if ((stats.deliv + stats.ret) > 0 && stats.rate > targetRate) {
+          alertBanner.style.display = 'block';
+          alertBanner.className = 'status-pill pill-red';
+          alertBanner.style.width = '100%';
+          alertBanner.style.textAlign = 'center';
+          alertBanner.style.marginTop = '10px';
+          alertBanner.textContent = `تنبيه: نسبة الروتور (${stats.rate}%) أعلى من المتوقع (${targetRate}%)`;
+        } else {
+          alertBanner.style.display = 'none';
+        }
+      }
+      renderWilayasLogSummary(p);
+    }
+
+    function exportBackupJSON() {
+      document.getElementById('logo-menu-backdrop').classList.remove('active');
+      const payload = {
+        app: 'hesabek',
+        exportedAt: new Date().toISOString(),
+        merchantName: localStorage.getItem(STORAGE_KEY_NAME) || '',
+        products,
+        wilayaPricing
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'hesabek-backup.json';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('تم تصدير النسخة الاحتياطية');
+    }
+
+    function triggerImportBackup() {
+      document.getElementById('logo-menu-backdrop').classList.remove('active');
+      const el = document.getElementById('backup-file-input');
+      el.value = '';
+      el.click();
+    }
+
+    function handleImportBackup(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const data = JSON.parse(e.target.result);
+          if (!data || !Array.isArray(data.products)) {
+            showToast('ملف غير صالح');
+            return;
+          }
+          products = data.products;
+          saveProducts();
+          if (data.merchantName) {
+            localStorage.setItem(STORAGE_KEY_NAME, data.merchantName);
+            document.getElementById('home-greeting').textContent = 'أهلاً بك، ' + data.merchantName;
+          }
+          if (data.wilayaPricing && typeof data.wilayaPricing === 'object') {
+            wilayaPricing = data.wilayaPricing;
+            localStorage.setItem(STORAGE_KEY_WILAYAS, JSON.stringify(wilayaPricing));
+          }
+          renderHome();
+          showToast('تم استيراد النسخة الاحتياطية');
+        } catch {
+          showToast('تعذر قراءة الملف');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+  </script>
+</body>
+</html>
