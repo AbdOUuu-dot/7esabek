@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hesabek-v2_17';
+const CACHE_NAME = 'hesabek-v2_18';
 const ASSETS = [
   './',
   './index.html',
